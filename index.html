@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contrast Palette</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Contrast Palette</h1>
+      <p>Check an sRGB text and background pair against WCAG 2.2.</p>
+    </header>
+    <div class="workspace">
+      <section class="controls" aria-label="Palette and contrast results">
+        <div class="colors">
+          <label for="foreground">Text <input id="foreground" type="color" value="#143b32"></label>
+          <label for="background">Background <input id="background" type="color" value="#e4f2ce"></label>
+        </div>
+        <button type="button" id="swap">Swap colors</button>
+        <dl class="results">
+          <div><dt>AA normal text</dt><dd id="aa-normal"></dd></div>
+          <div><dt>AA large text</dt><dd id="aa-large"></dd></div>
+          <div><dt>AAA normal text</dt><dd id="aaa-normal"></dd></div>
+          <div><dt>AAA large text</dt><dd id="aaa-large"></dd></div>
+        </dl>
+      </section>
+      <section id="preview" class="preview" aria-label="Text preview">
+        <output id="ratio" aria-label="Contrast ratio"></output>
+        <div>
+          <h2>Readable by design.</h2>
+          <p>Use the preview to see how your pair looks at different text sizes.</p>
+        </div>
+        <p id="pair" class="pair"></p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
